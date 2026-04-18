@@ -1,0 +1,123 @@
+<Window x:Class="NexusLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="clr-namespace:NexusLauncher.Controls"
+        mc:Ignorable="d"
+        Title="NEX - Nexus Launcher"
+        Width="1100" Height="650"
+        MinWidth="900" MinHeight="550"
+        WindowStartupLocation="CenterScreen"
+        Style="{DynamicResource NexWindowStyle}"
+        Background="{DynamicResource BgPrimaryBrush}"
+        AllowsTransparency="True"
+        WindowStyle="None"
+        ResizeMode="CanResizeWithGrip">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" CornerRadius="0" GlassFrameThickness="0" ResizeBorderThickness="6"/>
+    </WindowChrome.WindowChrome>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Background="{DynamicResource BgSecondaryBrush}"
+                BorderBrush="{DynamicResource BorderPrimaryBrush}"
+                BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Padding="16,16,16,8">
+                    <StackPanel>
+                        <TextBlock Text="NEX"
+                                   FontSize="28"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource PrimaryBrush}"/>
+                        <TextBlock Text="Nexus Launcher"
+                                   FontSize="{DynamicResource FontSizeSmall}"
+                                   Foreground="{DynamicResource TextTertiaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Row="1" Margin="8,0">
+                    <controls:NexNavItem Icon="🏠" Label="首页"
+                                         IsActive="{Binding CurrentPage, Converter={StaticResource EnumEqualsConverter}, ConverterParameter=Home}"
+                                         Command="{Binding NavigateCommand}" CommandParameter="Home"/>
+                    <controls:NexNavItem Icon="⬇" Label="下载中心"
+                                         IsActive="{Binding CurrentPage, Converter={StaticResource EnumEqualsConverter}, ConverterParameter=Download}"
+                                         Command="{Binding NavigateCommand}" CommandParameter="Download"/>
+                    <controls:NexNavItem Icon="📋" Label="下载管理"
+                                         IsActive="{Binding CurrentPage, Converter={StaticResource EnumEqualsConverter}, ConverterParameter=DownloadManager}"
+                                         Command="{Binding NavigateCommand}" CommandParameter="DownloadManager"/>
+                    <controls:NexNavItem Icon="📦" Label="实例管理"
+                                         IsActive="{Binding CurrentPage, Converter={StaticResource EnumEqualsConverter}, ConverterParameter=Instances}"
+                                         Command="{Binding NavigateCommand}" CommandParameter="Instances"/>
+                    <controls:NexNavItem Icon="⚙" Label="设置"
+                                         IsActive="{Binding CurrentPage, Converter={StaticResource EnumEqualsConverter}, ConverterParameter=Setup}"
+                                         Command="{Binding NavigateCommand}" CommandParameter="Setup"/>
+                    <controls:NexNavItem Icon="ℹ" Label="关于"
+                                         IsActive="{Binding CurrentPage, Converter={StaticResource EnumEqualsConverter}, ConverterParameter=About}"
+                                         Command="{Binding NavigateCommand}" CommandParameter="About"/>
+                </StackPanel>
+
+                <Border Grid.Row="2" Padding="12" BorderThickness="0,1,0,0"
+                        BorderBrush="{DynamicResource BorderPrimaryBrush}">
+                    <TextBlock Text="v1.0.0"
+                               FontSize="{DynamicResource FontSizeSmall}"
+                               Foreground="{DynamicResource TextTertiaryBrush}"
+                               HorizontalAlignment="Center"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid>
+                    <TextBlock Text="{Binding WindowTitle}"
+                               FontSize="{DynamicResource FontSizeSmall}"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               VerticalAlignment="Center"
+                               Margin="12,0,0,0"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Content="─" Style="{DynamicResource NexGhostButton}" Width="40" Height="32"
+                                FontSize="14" Click="BtnMinimize_Click" Padding="0"/>
+                        <Button Content="✕" Style="{DynamicResource NexGhostButton}" Width="40" Height="32"
+                                FontSize="14" Click="BtnClose_Click" Padding="0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <ContentControl Grid.Row="1" Content="{Binding CurrentView}"/>
+
+            <Border Grid.Row="1"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Stretch"
+                    Height="36"
+                    Background="{DynamicResource BgOverlayBrush}"
+                    Visibility="{Binding NotificationVisible, Converter={StaticResource BoolToVis}}"
+                    Margin="0,0,0,8"
+                    CornerRadius="{DynamicResource CornerRadiusNormal}">
+                <Grid Margin="12,0">
+                    <TextBlock Text="{Binding NotificationText}"
+                               FontSize="{DynamicResource FontSizeSmall}"
+                               Foreground="White"
+                               VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
