@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="PrimaryColor">#FF0066CC</Color>
+    <Color x:Key="PrimaryHoverColor">#FF1A7AE6</Color>
+    <Color x:Key="PrimaryLightColor">#1A0066CC</Color>
+
+    <Color x:Key="BgPrimaryColor">#FFF5F5F7</Color>
+    <Color x:Key="BgSecondaryColor">#FFFFFFFF</Color>
+    <Color x:Key="BgTertiaryColor">#FFE8E8ED</Color>
+    <Color x:Key="BgCardColor">#FFFFFFFF</Color>
+    <Color x:Key="BgOverlayColor">#80000000</Color>
+
+    <Color x:Key="TextPrimaryColor">#FF1D1D1F</Color>
+    <Color x:Key="TextSecondaryColor">#FF6E6E73</Color>
+    <Color x:Key="TextTertiaryColor">#FFAEAEB2</Color>
+    <Color x:Key="TextAccentColor">#FF0066CC</Color>
+
+    <Color x:Key="BorderPrimaryColor">#FFD1D1D6</Color>
+    <Color x:Key="BorderHoverColor">#FFC7C7CC</Color>
+    <Color x:Key="BorderActiveColor">#FF0066CC</Color>
+
+    <Color x:Key="SuccessColor">#FF34C759</Color>
+    <Color x:Key="WarningColor">#FFFF9500</Color>
+    <Color x:Key="ErrorColor">#FFFF3B30</Color>
+    <Color x:Key="InfoColor">#FF007AFF</Color>
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{DynamicResource PrimaryColor}"/>
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="{DynamicResource PrimaryHoverColor}"/>
+    <SolidColorBrush x:Key="PrimaryLightBrush" Color="{DynamicResource PrimaryLightColor}"/>
+
+    <SolidColorBrush x:Key="BgPrimaryBrush" Color="{DynamicResource BgPrimaryColor}"/>
+    <SolidColorBrush x:Key="BgSecondaryBrush" Color="{DynamicResource BgSecondaryColor}"/>
+    <SolidColorBrush x:Key="BgTertiaryBrush" Color="{DynamicResource BgTertiaryColor}"/>
+    <SolidColorBrush x:Key="BgCardBrush" Color="{DynamicResource BgCardColor}"/>
+    <SolidColorBrush x:Key="BgOverlayBrush" Color="{DynamicResource BgOverlayColor}"/>
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{DynamicResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{DynamicResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="{DynamicResource TextTertiaryColor}"/>
+    <SolidColorBrush x:Key="TextAccentBrush" Color="{DynamicResource TextAccentColor}"/>
+
+    <SolidColorBrush x:Key="BorderPrimaryBrush" Color="{DynamicResource BorderPrimaryColor}"/>
+    <SolidColorBrush x:Key="BorderHoverBrush" Color="{DynamicResource BorderHoverColor}"/>
+    <SolidColorBrush x:Key="BorderActiveBrush" Color="{DynamicResource BorderActiveColor}"/>
+
+    <SolidColorBrush x:Key="SuccessBrush" Color="{DynamicResource SuccessColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{DynamicResource WarningColor}"/>
+    <SolidColorBrush x:Key="ErrorBrush" Color="{DynamicResource ErrorColor}"/>
+    <SolidColorBrush x:Key="InfoBrush" Color="{DynamicResource InfoColor}"/>
+
+    <FontFamily x:Key="MainFont">Microsoft YaHei UI, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="MonoFont">Cascadia Code, Consolas, monospace</FontFamily>
+
+    <sys:Double x:Key="FontSizeSmall" xmlns:sys="clr-namespace:System;assembly=mscorlib">11</sys:Double>
+    <sys:Double x:Key="FontSizeNormal" xmlns:sys="clr-namespace:System;assembly=mscorlib">13</sys:Double>
+    <sys:Double x:Key="FontSizeMedium" xmlns:sys="clr-namespace:System;assembly=mscorlib">15</sys:Double>
+    <sys:Double x:Key="FontSizeLarge" xmlns:sys="clr-namespace:System;assembly=mscorlib">20</sys:Double>
+    <sys:Double x:Key="FontSizeTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">28</sys:Double>
+
+    <CornerRadius x:Key="CornerRadiusSmall">4</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusNormal">8</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusLarge">12</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusRound">999</CornerRadius>
+
+    <Thickness x:Key="BorderThicknessNormal">1</Thickness>
+
+</ResourceDictionary>
